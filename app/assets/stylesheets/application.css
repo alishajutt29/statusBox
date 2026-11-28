@@ -294,6 +294,183 @@ a {
   resize: vertical;
 }
 
+.status-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 14px 44px 14px 16px;
+  font-weight: 600;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23737373' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 13px 13px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.status-select:hover {
+  border-color: #a3a3a3;
+}
+
+.status-select:focus {
+  border-color: #171717;
+  box-shadow: 0 0 0 3px rgba(23, 23, 23, 0.08);
+}
+
+.status-select option {
+  background: white;
+  color: #171717;
+}
+
+/* Custom Status Dropdown (styled trigger + opened menu) */
+
+.status-select-field {
+  position: relative;
+}
+
+.status-select-wrap {
+  display: none;
+  position: relative;
+}
+
+.status-select-field[data-status-select-ready="true"] .status-select-wrap {
+  display: block;
+}
+
+.status-select-field[data-status-select-ready="true"] .status-select-native {
+  display: none;
+}
+
+.status-select-toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 14px 44px 14px 16px;
+  border: 1px solid #d4d4d4;
+  border-radius: 12px;
+  background: white;
+  color: #171717;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  line-height: normal;
+  text-align: left;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: none;
+}
+
+.status-select-toggle:focus {
+  outline: none;
+  border-color: #171717;
+  box-shadow: 0 0 0 3px rgba(23, 23, 23, 0.08);
+}
+
+.status-select-field[data-status-select-open="true"] .status-select-toggle,
+.status-select-field[data-status-select-open="true"] .status-select-toggle:hover {
+  border-color: #171717;
+  box-shadow: 0 0 0 3px rgba(23, 23, 23, 0.08);
+}
+
+.status-select-chevron {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  display: inline-flex;
+  color: #737373;
+  transform: translateY(-50%);
+  transition: transform 0.2s ease;
+  pointer-events: none;
+}
+
+.status-select-field[data-status-select-open="true"] .status-select-chevron {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.status-select-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 5px;
+  background: white;
+  border: 1px solid #e5e5e5;
+  border-radius: 14px;
+  box-shadow: 0 16px 34px rgba(23, 23, 23, 0.14);
+  animation: status-menu-in 0.16s ease;
+}
+
+.status-select-menu[hidden] {
+  display: none;
+}
+
+@keyframes status-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.status-select-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 12px 10px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: #171717;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: normal;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.status-select-option:hover,
+.status-select-option:focus {
+  outline: none;
+  background: #efefef;
+}
+
+.status-select-option[aria-selected="true"] {
+  background: #171717;
+  border-color: #171717;
+  color: #ffffff;
+}
+
+.status-select-option[aria-selected="true"]:hover,
+.status-select-option[aria-selected="true"]:focus {
+  background: #404040;
+  border-color: #404040;
+}
+
+.status-select-check {
+  display: inline-flex;
+  visibility: hidden;
+}
+
+.status-select-option[aria-selected="true"] .status-select-check {
+  visibility: visible;
+}
+
 .form-actions {
   display: flex;
   align-items: center;
@@ -407,6 +584,8 @@ a {
   color: #737373;
   font-size: 14px;
   line-height: 1.6;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .todo-actions {
@@ -432,6 +611,26 @@ a {
   background: #171717;
   color: white;
   border-color: #171717;
+}
+
+.todo-actions form[action*="complete"] .action-btn {
+  background: #15803d;
+  color: white;
+  border-color: #15803d;
+}
+
+.todo-actions form[action*="cancel"] .action-btn {
+  background: #dc2626;
+  color: white;
+  border-color: #dc2626;
+}
+
+.todo-actions form[action*="complete"] .action-btn:hover {
+  background: #166534;
+}
+
+.todo-actions form[action*="cancel"] .action-btn:hover {
+  background: #b91c1c;
 }
 
 .todo-actions form {

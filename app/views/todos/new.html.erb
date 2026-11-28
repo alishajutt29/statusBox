@@ -24,9 +24,46 @@
         <%= form.text_area :description, rows: 5, placeholder: "Add some details..." %>
       </div>
 
-      <div class="form-field">
-        <%= form.label :status %>
-        <%= form.select :status, ["pending", "completed", "cancelled"] %>
+      <%
+        status_options = [["Pending", "pending"], ["Completed", "completed"], ["Cancelled", "cancelled"]]
+        current_status = status_options.find { |_, value| value == @todo.status } || status_options.first
+      %>
+
+      <div class="form-field status-select-field" data-controller="status-select">
+        <%= form.label :status, nil, data: { action: "click->status-select#onLabelClick" } %>
+
+        <%= form.select :status, status_options, {}, { class: "status-select status-select-native", data: { status_select_target: "native" } } %>
+
+        <div class="status-select-wrap">
+          <button type="button"
+                  class="status-select status-select-toggle"
+                  data-status-select-target="toggle"
+                  data-action="click->status-select#toggle keydown->status-select#onToggleKeydown"
+                  aria-haspopup="listbox"
+                  aria-expanded="false">
+            <span class="status-select-value" data-status-select-target="label"><%= current_status.first %></span>
+            <span class="status-select-chevron" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </span>
+          </button>
+
+          <div class="status-select-menu" role="listbox" aria-label="Status" data-status-select-target="menu" hidden>
+            <% status_options.each do |label, value| %>
+              <button type="button"
+                      role="option"
+                      class="status-select-option"
+                      data-status-select-target="option"
+                      data-status-select-value="<%= value %>"
+                      data-action="click->status-select#select keydown->status-select#onOptionKeydown"
+                      aria-selected="<%= @todo.status == value %>">
+                <span class="status-select-option-label"><%= label %></span>
+                <span class="status-select-check" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+                </span>
+              </button>
+            <% end %>
+          </div>
+        </div>
       </div>
 
       <div class="form-actions">
